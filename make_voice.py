@@ -18,7 +18,10 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-os.environ.setdefault("HF_HUB_CACHE", r"C:\Users\sreed\AppData\Local\OmniVoice\hf_cache")
+# Voice Studio keeps its model cache under LOCALAPPDATA; reuse it so the model
+# is not downloaded twice.
+_local_appdata = os.environ.get("LOCALAPPDATA", os.path.expanduser("~"))
+os.environ.setdefault("HF_HUB_CACHE", os.path.join(_local_appdata, "OmniVoice", "hf_cache"))
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import torch

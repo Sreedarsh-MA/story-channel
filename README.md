@@ -6,10 +6,13 @@ captions.srt and upload notes.
 
 ## Run
 
-    cd /d C:\Users\sreed\AI_Learning_Lab\StoryChannel
     python make_story.py episodes\pending\my-story
 
 or `python make_story.py --pending` for every folder in `episodes\pending\`.
+
+Needs Python 3.10+, `pillow`, `numpy`, `faster-whisper`, and `ffmpeg` on PATH
+(or set `FFMPEG` / `FFPROBE`). The caption renderer uses the Windows Arial
+fonts, so the pipeline currently runs on Windows.
 
 Output: `out\<slug>\` plus a copy in `Desktop\Story Videos\<title>\`.
 A contact sheet opens at the end - each thumbnail shows its scene start time,
@@ -73,9 +76,9 @@ gives exact scene boundaries.
 
     {
       "slug": "my-story",
-      "title": "My Ex Humiliated Me On My Birthday",
-      "thumbnail": { "line1": "SHE LAUGHED AT MY GIFT", "line2": "TOO LATE" },
-      "music": "C:\\Users\\sreed\\Music\\beds\\tense.mp3",
+      "title": "The Lighthouse Keeper's Last Night",
+      "thumbnail": { "line1": "A STORM WAS COMING", "line2": "NOBODY LISTENED" },
+      "music": "C:\\Music\\beds\\tense.mp3",
       "music_volume": 0.10,
       "youtube": { "title": "...", "description": "...", "tags": "..." }
     }
@@ -84,12 +87,12 @@ gives exact scene boundaries.
 
 ## Images
 
-Generate 16:9 or 3:2 (nano banana / ChatGPT / anything) and drop them in
+Generate 16:9 or 3:2 images with any image tool and drop them in
 `images\`. The pipeline cover-crops to 16:9 with a slight upward bias so faces
 survive; square images lose their top and bottom edges.
 
 For a series, keep one character reference image and reuse it in every prompt
-(or attach it in nano banana) - otherwise the faces drift between scenes.
+(or attach it as a reference image) - otherwise the faces drift between scenes.
 
 ## Captions
 
